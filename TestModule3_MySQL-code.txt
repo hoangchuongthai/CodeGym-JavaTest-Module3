@@ -1,0 +1,40 @@
+--<Code Database>--
+
+
+CREATE DATABASE IF NOT EXISTS tcomplex;
+USE tcomplex;
+
+CREATE TABLE IF NOT EXISTS spaces (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(20) NOT NULL UNIQUE,             -- XXX-XX-XX
+  area DOUBLE NOT NULL,                         -- > 20
+  status ENUM('TRONG','HA_TANG','DAY_DU') NOT NULL,
+  floor INT NOT NULL,                           -- 1..15
+  space_type ENUM('VAN_PHONG_CHIA_SE','VAN_PHONG_TRON_GOI') NOT NULL,
+  price BIGINT NOT NULL,                        -- > 1_000_000
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  description TEXT
+);
+
+INSERT INTO spaces(code, area, status, floor, space_type, price, start_date, end_date, description) VALUES
+('MB001-01-01', 45,  'TRONG',   1, 'VAN_PHONG_CHIA_SE', 2000000, '2024-01-01', '2024-08-01', 'Gần thang máy'),
+('MB002-02-01', 80,  'DAY_DU',  2, 'VAN_PHONG_TRON_GOI', 8000000, '2024-02-15', '2024-10-20', 'Full nội thất'),
+('MB003-03-01', 120, 'HA_TANG', 3, 'VAN_PHONG_TRON_GOI', 12000000,'2024-03-01', '2024-12-01', 'Có phòng họp'),
+('MB004-04-01', 30,  'TRONG',   4, 'VAN_PHONG_CHIA_SE', 1500000, '2024-01-10', '2024-07-20', 'Giá tốt'),
+('MB005-05-01', 55,  'DAY_DU',  5, 'VAN_PHONG_CHIA_SE', 3500000, '2024-04-01', '2024-11-01', 'View biển'),
+('MB006-06-01', 65,  'TRONG',   6, 'VAN_PHONG_TRON_GOI', 6000000, '2024-05-01', '2025-01-10', 'Khu yên tĩnh'),
+('MB007-07-01', 95,  'HA_TANG', 7, 'VAN_PHONG_TRON_GOI', 9000000, '2024-02-01', '2024-09-01', 'Gần pantry'),
+('MB008-08-01', 40,  'TRONG',   8, 'VAN_PHONG_CHIA_SE', 2200000, '2024-06-01', '2025-02-01', 'Có cửa kính'),
+('MB009-09-01', 150, 'DAY_DU',  9, 'VAN_PHONG_TRON_GOI', 16000000,'2024-01-05', '2024-10-05', 'Sàn mới'),
+('MB010-10-01', 70,  'TRONG',  10, 'VAN_PHONG_CHIA_SE', 4000000, '2024-03-10', '2024-12-15', 'Gần lễ tân'),
+('MB011-11-01', 25,  'HA_TANG',11, 'VAN_PHONG_CHIA_SE', 1200000, '2024-02-01', '2024-09-01', 'Nhỏ gọn'),
+('MB012-12-01', 110, 'DAY_DU', 12, 'VAN_PHONG_TRON_GOI', 13000000,'2024-04-15', '2025-01-20', 'Có khu tiếp khách'),
+('MB013-13-01', 35,  'TRONG',  13, 'VAN_PHONG_CHIA_SE', 1800000, '2024-01-20', '2024-08-20', 'Tầng cao'),
+('MB014-14-01', 60,  'TRONG',  14, 'VAN_PHONG_TRON_GOI', 5500000, '2024-05-15', '2025-02-15', 'Sáng'),
+('MB015-15-01', 200, 'DAY_DU', 15, 'VAN_PHONG_TRON_GOI', 25000000,'2024-02-10', '2024-11-15', 'Diện tích lớn'),
+('MB016-01-02', 90,  'HA_TANG', 1, 'VAN_PHONG_CHIA_SE', 5000000, '2024-03-01', '2024-12-01', 'Khu A'),
+('MB017-02-02', 48,  'TRONG',   2, 'VAN_PHONG_CHIA_SE', 2600000, '2024-04-01', '2024-11-01', 'Khu B'),
+('MB018-03-02', 75,  'DAY_DU',  3, 'VAN_PHONG_TRON_GOI', 7000000, '2024-01-01', '2024-09-01', 'Khu C'),
+('MB019-04-02', 130, 'TRONG',   4, 'VAN_PHONG_TRON_GOI', 14000000,'2024-02-20', '2024-12-20', 'Có ban công'),
+('MB020-05-02', 28,  'TRONG',   5, 'VAN_PHONG_CHIA_SE', 1100000, '2024-06-01', '2025-01-01', 'Gần WC');
